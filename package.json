@@ -88,18 +88,16 @@
     "format:check": "biome format ./src",
     "lint": "biome lint --fix ./src",
     "lint:check": "biome lint ./src",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "tsc -p ./ && node --test out/test/runSqlfmt.test.js",
     "package": "npx @vscode/vsce package",
     "publish": "npx @vscode/vsce publish"
   },
   "dependencies": {
-    "@vscode/python-extension": "^1.0.5",
-    "tmp-promise": "^3.0.3"
+    "@vscode/python-extension": "^1.0.5"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
     "@types/node": "^20.10.4",
-    "@types/tmp": "^0.2.6",
     "@types/vscode": "^1.63.0",
     "esbuild": "^0.19.8",
     "rimraf": "^5.0.5",
